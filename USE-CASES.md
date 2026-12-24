@@ -144,11 +144,11 @@ Growing community using LOS 23.2 microG GSI as a degoogled daily driver.
 
 **What doesn't work on degoogled:**
 - Widevine L1 → drops to L3 (Netflix, Disney+ limited to SD)
-- Google Pay / NFC payments (no NFC on this device anyway — confirmed absent from spec)
-- Some banking apps (can be fixed with Magisk DenyList / Zygisk)
+- Google Pay (requires Google Play Services + SafetyNet/Play Integrity — not available on pure microG)
+- Some banking apps (can be fixed with Magisk DenyList / Zygisk on rooted builds)
 - Play Protect-requiring apps
 
-**Note:** No NFC on this device. Google Pay, transit cards, and contactless payments are not possible regardless of OS.
+**NFC:** This device has NFC (confirmed on official Motorola spec page). Google Pay and transit cards work on stock. On rooted/microG builds, NFC hardware still works but Google Pay requires passing Play Integrity — achievable with Magisk DenyList but not guaranteed long-term.
 
 ---
 
@@ -211,7 +211,7 @@ Growing community using LOS 23.2 microG GSI as a degoogled daily driver.
 
 | Limitation | Impact |
 |---|---|
-| No NFC | No Google Pay, no transit cards, no tap-to-share |
+| NFC | **Yes** — confirmed on official Motorola spec page; Google Pay and transit cards work on stock |
 | No USB-C Alt Mode | Cannot output to monitor/TV via cable |
 | No Wi-Fi 6 | Game streaming at close range is fine; demanding use at distance may stutter |
 | No 4K video | Tops out at 1080p/60fps for video recording |

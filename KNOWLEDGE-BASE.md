@@ -24,7 +24,7 @@
 | Preloader | UFS boot LUNs `sda` and `sdb`, 4 MiB each — NOT a standard `sdc` partition |
 | Storage | 128 GB UFS |
 | RAM | 8 GB |
-| Display | 6.6" IPS LCD, 1080×2388, 387 ppi, 120/90/60/30 Hz, punch-hole top-center, SDR (497 nits max manual / 940 nits auto) |
+| Display | 6.8" IPS LCD, 1080×2388, 387 ppi, 120/90/60/30 Hz, punch-hole top-center (confirmed by Motorola official specs and GSMArena review; HDR absent, peak auto 940 nits) |
 | Battery | 5,200 mAh design capacity (fuel gauge: 5,130 mAh measured), 30W wired / 15W wireless |
 | NFC | Yes (vendor HAL requires init script fix — see §8) |
 | 5G | SA/NSA |
