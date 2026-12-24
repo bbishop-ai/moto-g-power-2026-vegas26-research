@@ -313,6 +313,7 @@ adb shell logcat -b radio -d | grep setAllowedNetworkTypes
 | [crabcakes97/GhostLock-Nevada](https://github.com/crabcakes97/GhostLock-Nevada) | CVE-2026-43499 kernel exploit port for Nevada (XT2615-1); 90% complete; CFI bypass unsolved | 5 |
 | [derpasticous/vegas26-gsi](https://github.com/derpasticous/vegas26-gsi) | 536-line complete guide: unlock→LOS23.2 microG→modem unlock→VoLTE confirmed on AT&T | — |
 | [jesussaves-dev/moto-g-power-2026-root](https://github.com/jesussaves-dev/moto-g-power-2026-root) | Custom AVB key technique: install own key post-unlock so any self-signed image boots | 3 |
+| [XP1/vegas26-openeuicc](https://github.com/XP1/vegas26-openeuicc) | OpenEUICC fork fixing MT6835 MIPC eSIM on AOSP/LOS GSIs (`isEs10=true` via `EuiccCardManager`); created 2026-12-16 | 0 |
 | [crabcakes97/val-protocol](https://github.com/crabcakes97/val-protocol) | Val Protocol fork (broader device list) | — |
 | [bderkhan/moto-g-play-2026-root-ota](https://github.com/bderkhan/moto-g-play-2026-root-ota) | OTA survival + wireless debug on Nevada sibling | 0 |
 | [TheRealMatthew4/mt6835-mainline](https://github.com/TheRealMatthew4/mt6835-mainline) | Linux 6.19 mainline bring-up for MT6835 | 0 |
