@@ -44,6 +44,7 @@
 | `-4-3` | ✅ confirmed | ✅ byte-identical to -4-2 | LOS 23.2 | Fergatronanator A/B drill verified |
 | `-4-7` | ✅ reportedly | ❓ unknown | LOS 24.0 device tree (Gavin-Guiii) | 20 slot-B partitions empty; LOS 24 base firmware |
 | `-4-9` | ❌ **exploit patched** | ❌ **patched** | unknown | LK brick incident at XDA 4809158 post #22; LSPrivilege exploit also fails |
+| `-4-9-2` | ❌ | ❌ | unknown | Verizon prepay sub-revision (`vzwpre`, `VZW_EXT_RSU`); HalabTech only; not for XT2617V Straight Talk |
 
 **Rule:** Platform Tools **37.0.1 or older** only. Newer fastboot versions may reject LK flash.
 
@@ -337,4 +338,4 @@ adb shell logcat -b radio -d | grep setAllowedNetworkTypes
 | Physical SIM / VoLTE validation | Not validated on Brad's exact unit — Gate 4 |
 | Slot B on this exact unit | Not populated or tested — 20 empty partitions is confirmed on another unit |
 | OTA survival on XT2617V | bderkhan's Nevada recipe is a reference; not ported/validated for this model |
-| Play integrity / banking apps | No bypass installed or tested; unlocked bootloader may trip some apps |
+| Play integrity / banking apps | Device integrity achievable (Wallet/most apps); **strong integrity not achievable** on any unlocked MT6835 — hardware attestation ceiling, not a vegas26-specific issue |
