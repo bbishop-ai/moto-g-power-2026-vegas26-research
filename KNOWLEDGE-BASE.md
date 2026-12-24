@@ -308,6 +308,8 @@ adb shell logcat -b radio -d | grep setAllowedNetworkTypes
 | [jimmielin/android_device_motorola_vegas26](https://github.com/jimmielin/android_device_motorola_vegas26) | LOS 23.2 device tree (base for most builds) | — |
 | [jim-wyatt/aosp-academy](https://github.com/jim-wyatt/aosp-academy) | DSU-based AOSP Android 17; complete preparation walkthrough | — |
 | [crabcakes97/moto_G_Play_2026_TWRP](https://github.com/crabcakes97/moto_G_Play_2026_TWRP) | TWRP for moto G Play/Power 2026 family (MT6835) | — |
+| [crabcakes97/Valhalla](https://github.com/crabcakes97/Valhalla) | GUI bootloader unlock tool — auto-downloads val-protocol; FRP erase mode; Power 2026 BL confirmed | 52 |
+| [crabcakes97/GhostLock-Nevada](https://github.com/crabcakes97/GhostLock-Nevada) | CVE-2026-43499 kernel exploit port for Nevada (XT2615-1); 90% complete; CFI bypass unsolved | 5 |
 | [crabcakes97/val-protocol](https://github.com/crabcakes97/val-protocol) | Val Protocol fork (broader device list) | — |
 | [bderkhan/moto-g-play-2026-root-ota](https://github.com/bderkhan/moto-g-play-2026-root-ota) | OTA survival + wireless debug on Nevada sibling | 0 |
 | [TheRealMatthew4/mt6835-mainline](https://github.com/TheRealMatthew4/mt6835-mainline) | Linux 6.19 mainline bring-up for MT6835 | 0 |
