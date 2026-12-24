@@ -24,12 +24,12 @@
 | Preloader | UFS boot LUNs `sda` and `sdb`, 4 MiB each — NOT a standard `sdc` partition |
 | Storage | 128 GB UFS |
 | RAM | 8 GB |
-| Display | 6.8" IPS LCD, 1080×2388, 387 ppi, 120/90/60/30 Hz, punch-hole top-center, SDR (497 nits max manual / 940 nits auto) |
+| Display | 6.6" IPS LCD, 1080×2388, 387 ppi, 120/90/60/30 Hz, punch-hole top-center, SDR (497 nits max manual / 940 nits auto) |
 | Battery | 5,200 mAh design capacity (fuel gauge: 5,130 mAh measured), 30W wired / 15W wireless |
 | NFC | Yes (vendor HAL requires init script fix — see §8) |
 | 5G | SA/NSA |
 | eSIM | Yes (MediaTek MIPC, requires OpenEUICC fork — see §13) |
-| IP rating | IP69 |
+| IP rating | IP68 and IP69 |
 | Military std | MIL-STD-810H |
 | Repairability | 5/10 (PBKreviews) — battery adhesive heavy, screen cable under battery |
 | Cameras | 50 MP main (OIS) + 8 MP ultrawide/macro; third opening is a flicker sensor |
@@ -41,12 +41,12 @@
 | Build | Val unlock | Modem patch (`vegas-freedom`) | Custom ROM/GSI | Notes |
 |---|---|---|---|---|
 | `-4-2` (`W1WEOS36.48-22-3-3-4-2`) | ✅ confirmed | ✅ confirmed (verified live) | LOS 23.2, Infinity-X 4.2, Android 17 GSI | Safest window; never updated = best position |
-| `-4-3` | ✅ confirmed | ✅ byte-identical to -4-2 | LOS 23.2 | Fergatronanator A/B drill verified |
+| `-4-3` | ✅ confirmed | ⚠️ check your own hash | LOS 23.2, PixelOS 17 | Reported byte-identical to `-4-2` modem, but verify your own image hash before assuming — one confirmed XT2617V `-4-3` unit had a different modem hash. Fergatronanator A/B drill verified |
 | `-4-7` | ✅ reportedly | ❓ unknown | LOS 24.0 device tree (Gavin-Guiii) | 20 slot-B partitions empty; LOS 24 base firmware |
 | `-4-9` | ❌ **exploit patched** | ❌ **patched** | unknown | LK brick incident at XDA 4809158 post #22; LSPrivilege exploit also fails |
 | `-4-9-2` | ❌ | ❌ | unknown | Verizon prepay sub-revision (`vzwpre`, `VZW_EXT_RSU`); HalabTech only; not for XT2617V Straight Talk |
 
-**Rule:** Platform Tools **37.0.1 or older** only. Newer fastboot versions may reject LK flash.
+**Rule:** Platform Tools **37.0.1 or 35.0.0** only. `37.0.3` is confirmed broken (stalls on flash). Never use `37.0.2` or newer.
 
 ---
 
@@ -67,7 +67,7 @@
 
 1. **Wi-Fi activation bypass** — tap blank spot 6× at Welcome → Google Test DPC QR → "Use for work only" → Wi-Fi off immediately (staged OTA downloads despite declining Smart updates). Remove Test DPC device ownership via its ADB service (`adb shell dumpsys activity service com.afwsamples.testdpc/.DeviceAdminService clear-device-owner`), then uninstall.
 2. **Temporary root** — DFRoot 4.7 + KernelSU 3.3.1. Grant Shell superuser. Keep auto-start, auto soft-reboot, and KSU modules all off.
-3. **Bootloader unlock** — back up all partitions; cancel any staged OTA via `UpdateEngine` API (`adb shell su -c 'service call android.os.UpdateEngine 6'`); run Val Protocol on your own `lk_a` with your own serial; flash patched LK; reboot to bootloader; send unlock command; approve wipe.
+3. **Bootloader unlock** — back up all partitions (requires root from step 2); if an OTA is already staged, cancel it with `service call android.os.UpdateEngine 7` (transaction 7 = `cancel` in current AOSP `IUpdateEngine.aidl`; transaction 6 = `resume` — do not confuse them); run Val Protocol on your own `lk_a` with your own serial; flash patched LK; reboot to bootloader; send unlock command; approve wipe.
 4. **Persistent root** — after unlock wipe, repeat setup/temp-root; patch `init_boot_a` with Magisk; write via `dd` from rooted Android (**not** fastboot — see §5); verify readback hash; reboot.
 
 **Grant Shell in Magisk's Superuser tab, not KernelSU's.** After step 4, remove DFRoot and KernelSU.
@@ -208,18 +208,19 @@ NFC HAL requires `persist.vendor.nfc.config_file_name` to be set. AOSP GSIs don'
 
 ## 13. DSU path — lowest-risk GSI test method
 
-[aosp-academy by jim-wyatt](https://jim-wyatt.github.io/aosp-academy/) targets this exact unit (`-4-2`, verified on 2 units). **Boots a GSI from `/data` without flashing anything.**
+[aosp-academy by jim-wyatt](https://jim-wyatt.github.io/aosp-academy/) targets this exact unit (`-4-2`, verified). **Boots a GSI from `/data` without flashing anything.**
 
 ```sh
 # Requires: persistent root (Magisk), adb, ~9 GB free in /data
 aosp-academy gsi download --accept-google-gsi-terms   # ~1 GB, SHA-256 verified
 aosp-academy gsi install                              # up to 30 min
+aosp-academy gsi boot --single-boot                   # ⚠️ ALWAYS use --single-boot first
+# If --single-boot works and you want it persistent:
 aosp-academy gsi boot                                 # persistent; first boot ~5 min
-aosp-academy gsi boot --single-boot                   # safe: reverts on next reboot
 aosp-academy gsi stock                                # returns to stock system
 ```
 
-A/B slots, `init_boot`, recovery, and `super` are **untouched**. If the DSU system doesn't boot, `gsi stock` + reboot returns to stock. No recovery, no BROM, no slot operations needed. This is the right path to validate Android 17 on this phone before committing to a `super` flash.
+⚠️ **Use `--single-boot` for your first test.** If a persistent DSU image fails to boot, the documented recovery path is `gsi stock` + reboot — but this requires the system to boot far enough to run ADB. There is no tested out-of-band recovery if ADB is unreachable. `--single-boot` auto-reverts on the next reboot, so a failed first boot costs nothing.
 
 ---
 
@@ -234,7 +235,7 @@ A/B slots, `init_boot`, recovery, and `super` are **untouched**. If the DSU syst
 
 ## 15. Carrier / modem unlock
 
-**`andrewwm/vegas-freedom`** (36 stars) — SIM unlock scripts for `md1img` and LK. Confirmed compatible with `-4-2`; `-4-3` modem is byte-identical (no `--experimental-relocate` needed). AT&T LTE data confirmed post-unlock. XT2617V single nano-SIM + eSIM.
+- **`andrewwm/vegas-freedom`** (36 stars) — SIM unlock scripts for `md1img` and LK. Confirmed compatible with `-4-2`; `-4-3` modem is reported byte-identical (no `--experimental-relocate` needed) but verify your own hash. AT&T LTE data confirmed post-unlock. XT2617V single nano-SIM + eSIM.
 
 **`kansas-modem-unlock` (Articfox291) refused XT2617V** (issue #2, Nov 2026) — the tool fingerprints specific Kansas builds only and explicitly refuses non-matching SKUs as an anti-brick measure. `crabcakes97` commented "wrong" on a manual hex-edit attempt — suggesting the approach proposed in that issue was incorrect.
 
@@ -244,7 +245,7 @@ A/B slots, `init_boot`, recovery, and `super` are **untouched**. If the DSU syst
 
 - **VoLTE confirmed on AT&T** (live QCI-1 voice bearer) on exact device — derpasticous/vegas26-gsi guide, LOS 23.2 microG.
 - `com.mediatek.ims` ships with the microG GSI.
-- **Post-install**: set `preferred_network_mode=9` after every fresh install/reset (default is WCDMA/3G which shows as "Out of Service" — not a broken modem).
+- **Post-install**: set `preferred_network_mode=9` after every fresh install/reset (default is WCDMA/3G which shows as "Out of Service" — not a broken modem). Note: the global `preferred_network_mode` value alone is not a reliable indicator — a device can read `0,0` there while LTE is still allowed and working. Use the diagnostic commands below to verify.
 - **IMS/RCS path:** Phh/Treble IMS install, APN config, toggle sequence documented in derpasticous guide Part 6. Verify with an actual call.
 - Wi-Fi calling: "should work, hasn't been tested in depth" (Gavin-Guiii, Dec 2026).
 
@@ -335,7 +336,7 @@ adb shell logcat -b radio -d | grep setAllowedNetworkTypes
 | `product_image` restore crash | Root cause unknown; full restore requires fastboot super flash path |
 | Signed MT6835 DA | No public source found; Lenovo's same-SoC DA also fails on Motorola units |
 | `u/Significant-Noise530` blankflash | Single Reddit claim; no public files; worth pursuing via XDA DM |
-| Physical SIM / VoLTE validation | Not validated on Brad's exact unit — Gate 4 |
+| Physical SIM / VoLTE validation | Not validated with a physical SIM on this exact unit — calls and SMS need testing |
 | Slot B on this exact unit | Not populated or tested — 20 empty partitions is confirmed on another unit |
 | OTA survival on XT2617V | bderkhan's Nevada recipe is a reference; not ported/validated for this model |
 | Play integrity / banking apps | Device integrity achievable (Wallet/most apps); **strong integrity not achievable** on any unlocked MT6835 — hardware attestation ceiling, not a vegas26-specific issue |

@@ -47,3 +47,11 @@ Even with working touch, full backup restore has a known failure point:
   adb shell sync
   ```
 - `fastboot -w` / CLI `mkfs` for `/data` causes `encryptFstab` failures on next boot — use **stock recovery factory reset only**
+- After writing `init_boot_a` via `dd`, always verify the readback hash:
+  ```sh
+  adb shell dd if=/sdcard/init_boot_a.img of=/dev/block/by-name/init_boot_a bs=4M
+  adb shell sync
+  # Verify write landed correctly:
+  adb shell dd if=/dev/block/by-name/init_boot_a bs=4M | sha256sum
+  # Must match the sha256sum of your init_boot_a.img file
+  ```

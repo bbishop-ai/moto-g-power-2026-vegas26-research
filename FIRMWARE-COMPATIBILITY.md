@@ -27,8 +27,8 @@ Based on community reports collected through 2026-12-23. All entries are forum/r
 
 | Tool | Version known to work | Notes |
 |---|---|---|
-| Android platform-tools (`fastboot`) | 37.0.1 or older | Newer versions reject LK flash on locked bootloader |
-| `lmnflash` | any current | Recommended by Gavin-Guiii as `fastboot` replacement for complete packages |
+| Android platform-tools (`fastboot`) | **37.0.1 or 35.0.0** | `37.0.3` confirmed broken (stalls on flash); never use `37.0.2` or newer |
+| `lmnflash` | any current | Mentioned in Gavin-Guiii's device tree as a `fastboot` replacement for complete packages; **not independently tested on XT2617V** |
 | `mtkclient` | current main | Recognizes MT6835 (0x1209) but no bundled Motorola-signed DA; BROM rescue unproven |
 
 ## Firmware sources
