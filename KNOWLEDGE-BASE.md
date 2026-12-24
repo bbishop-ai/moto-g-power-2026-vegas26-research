@@ -25,7 +25,7 @@
 | Storage | 128 GB UFS |
 | RAM | 8 GB |
 | Display | 6.8" IPS LCD, 1080×2388, 387 ppi, 120/90/60/30 Hz, punch-hole top-center (confirmed by Motorola official specs and GSMArena review; HDR absent, peak auto 940 nits) |
-| Battery | 5,200 mAh design capacity (fuel gauge: 5,130 mAh measured), 30W wired / 15W wireless |
+| Battery | 5,200 mAh design capacity (fuel gauge: 5,130 mAh measured), 30W wired only — **no wireless charging** |
 | NFC | Yes (vendor HAL requires init script fix — see §8) |
 | 5G | SA/NSA |
 | eSIM | Yes (MediaTek MIPC, requires OpenEUICC fork — see §13) |
@@ -202,7 +202,9 @@ NFC HAL requires `persist.vendor.nfc.config_file_name` to be set. AOSP GSIs don'
 | Voltage, AOSP 16, SuperiorOS | 16 | 🔵 same family, expected | Not yet tested on this unit |
 | HyperOS 3 / ColorOS 16 / Realme UI | 16/16/15 | ❌ confirmed broken | `init_user0_failed` — MIUI vold vs vendor KeyMint |
 
-**No named device-specific ROMs exist:** crDroid, PixelOS, Paranoid Android, Evolution X, CalyxOS, GrapheneOS — none have device trees for vegas26. Build-from-source trees exist (jimmielin LOS 23.2, Gavin-Guiii LOS 24) but are unofficial.
+**Update Dec 2026:** Gavin-Guiii published actual crDroid 17.0 builds (Dec 18-23, 2026) — 4 releases including GApps, FM radio without headphones (Dec 19), PPS charging fix (Dec 22), and a self-built vendor partition (Dec 23 beta). **Requires both A and B slots on `-4-7` firmware** — stock `-4-7` only flashes slot A, slot B must be manually flashed or brick occurs. This rules out `-4-2` users (upgrading to `-4-7` closes the LK exploit window permanently).
+
+**No named device-specific ROMs exist:** crDroid (builds exist — `-4-7` required), PixelOS, Paranoid Android, Evolution X, CalyxOS, GrapheneOS — none have official device trees for vegas26. Build-from-source trees exist (jimmielin LOS 23.2, Gavin-Guiii LOS 24.0 / crDroid) but are unofficial.
 
 ---
 
@@ -312,7 +314,10 @@ adb shell logcat -b radio -d | grep setAllowedNetworkTypes
 | [crabcakes97/Valhalla](https://github.com/crabcakes97/Valhalla) | GUI bootloader unlock tool — auto-downloads val-protocol; FRP erase mode; Power 2026 BL confirmed | 52 |
 | [crabcakes97/GhostLock-Nevada](https://github.com/crabcakes97/GhostLock-Nevada) | CVE-2026-43499 kernel exploit port for Nevada (XT2615-1); 90% complete; CFI bypass unsolved | 5 |
 | [derpasticous/vegas26-gsi](https://github.com/derpasticous/vegas26-gsi) | 536-line complete guide: unlock→LOS23.2 microG→modem unlock→VoLTE confirmed on AT&T | — |
-| [jesussaves-dev/moto-g-power-2026-root](https://github.com/jesussaves-dev/moto-g-power-2026-root) | Custom AVB key technique: install own key post-unlock so any self-signed image boots | 3 |
+| [parsimo2010/moto-g-power-2026-straight-talk-wifi-root-guide](https://github.com/parsimo2010/moto-g-power-2026-straight-talk-wifi-root-guide) | Highest-starred XT2617V guide (68★): activation skip → val-protocol → Magisk → 22-package debloat manifest; drove the 253-comment r/StraightTalk thread | 68 |
+| [armandodollia/g-power-play](https://github.com/armandodollia/g-power-play) | No-root handheld setup: activation bypass, 65-app Shizuku debloat, 120Hz forced, controller-triggered landscape; companion app survives OTAs | 0 |
+| [antblu/patched-kernel-for-moto-g-power-2026](https://github.com/antblu/patched-kernel-for-moto-g-power-2026) | First custom kernel for vegas26: Linux namespaces, Debian 13 ARM64 alongside Android, GPS fix, k3s cluster verified | 1 |
+| [dingyifei/gpower26-cluster-pub](https://github.com/dingyifei/gpower26-cluster-pub) | Multi-phone cluster tooling; "locked-clean" state keeps BL locked + AVB green; dual-boot Debian SSH verified; downgrade/upgrade path documented | 4 |
 | [XP1/vegas26-openeuicc](https://github.com/XP1/vegas26-openeuicc) | OpenEUICC fork fixing MT6835 MIPC eSIM on AOSP/LOS GSIs (`isEs10=true` via `EuiccCardManager`); created 2026-12-16 | 0 |
 | [crabcakes97/val-protocol](https://github.com/crabcakes97/val-protocol) | Val Protocol fork (broader device list) | — |
 | [bderkhan/moto-g-play-2026-root-ota](https://github.com/bderkhan/moto-g-play-2026-root-ota) | OTA survival + wireless debug on Nevada sibling | 0 |

@@ -61,10 +61,11 @@ This created an unusually large and active community all working on the same har
 - Retroarch — works but requires more setup
 
 **Recommended controllers (from community):**
-- Saitake STK-7007F — telescopic, turns phone into Switch-style handheld; confirmed paired in giveaway bundle
-- USB-C controllers — work directly
-- PS4/PS5 DualShock — Bluetooth pairing confirmed
-- Xbox controllers — Bluetooth pairing confirmed
+- **GameSir X5 Lite (USB-C)** — CONFIRMED working; registers as two input devices, one gamepad (armandodollia, Nov 2026)
+- **Saitake STK-7007F (Bluetooth, telescopic)** — UNCONFIRMED pairing; bundled in giveaway but no pairing report
+- PS4/PS5 DualShock — UNCONFIRMED; planned by owners, no result reported
+- Xbox controllers — UNCONFIRMED; no specific report found
+- USB-C controllers generally — CONFIRMED host mode works (GameSir test)
 
 **Battery life for gaming:** 5,200mAh is excellent for a handheld. Community reports 6–8 hours continuous emulation.
 
@@ -95,7 +96,7 @@ This created an unusually large and active community all working on the same har
 - **Dolby Atmos:** Built-in; works through speakers and headphones. Profiles: Smart Audio, Spatial Audio, Music, Movie, Game, Podcast, Custom EQ. Surround virtualizer and volume leveler available.
 - **Screen casting:** Chromecast/Miracast supported natively. No USB-C DisplayPort — cannot wire to TV directly.
 - **Motorola Smart Connect:** Wireless PC mirroring, phone-as-second-screen, clipboard sharing. Available on stock OS.
-- **FM radio:** Built-in; antenna is the headphone cable. Works without data.
+- **FM radio:** Built-in. On **stock**, wired headphones required as antenna (audio plays through speaker). On **crDroid** (native ROM), works without headphones — built-in antenna separate from headphone cable (confirmed Gavin-Guiii, Dec 19, 2026). No reports for GSI builds.
 
 ---
 
@@ -143,7 +144,7 @@ Growing community using LOS 23.2 microG GSI as a degoogled daily driver.
 - **Tor (Orbot):** Works as VPN-mode proxy for all apps; not tested with TAILS-equivalent
 
 **What doesn't work on degoogled:**
-- Widevine L1 → drops to L3 (Netflix, Disney+ limited to SD)
+- Widevine L1 → status after root is disputed: device reports L1 but actual HD playback post-root has not been confirmed working (see KNOWLEDGE-BASE §11)
 - Google Pay (requires Google Play Services + SafetyNet/Play Integrity — not available on pure microG)
 - Some banking apps (can be fixed with Magisk DenyList / Zygisk on rooted builds)
 - Play Protect-requiring apps
