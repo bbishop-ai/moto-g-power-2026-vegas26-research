@@ -245,6 +245,7 @@ aosp-academy gsi stock                                # returns to stock system
 
 - **VoLTE confirmed on AT&T** (live QCI-1 voice bearer) on exact device — derpasticous/vegas26-gsi guide, LOS 23.2 microG.
 - `com.mediatek.ims` ships with the microG GSI.
+- ⚠️ **LOS 23.2 microG Dec 7/8 2026 builds break VoLTE calls** — IMS APK update fails silently; stay on 2026-11-18 build if calls matter. GAPPS variant unaffected.
 - **Post-install**: set `preferred_network_mode=9` after every fresh install/reset (default is WCDMA/3G which shows as "Out of Service" — not a broken modem). Note: the global `preferred_network_mode` value alone is not a reliable indicator — a device can read `0,0` there while LTE is still allowed and working. Use the diagnostic commands below to verify.
 - **IMS/RCS path:** Phh/Treble IMS install, APN config, toggle sequence documented in derpasticous guide Part 6. Verify with an actual call.
 - Wi-Fi calling: "should work, hasn't been tested in depth" (Gavin-Guiii, Dec 2026).
@@ -310,6 +311,8 @@ adb shell logcat -b radio -d | grep setAllowedNetworkTypes
 | [crabcakes97/moto_G_Play_2026_TWRP](https://github.com/crabcakes97/moto_G_Play_2026_TWRP) | TWRP for moto G Play/Power 2026 family (MT6835) | — |
 | [crabcakes97/Valhalla](https://github.com/crabcakes97/Valhalla) | GUI bootloader unlock tool — auto-downloads val-protocol; FRP erase mode; Power 2026 BL confirmed | 52 |
 | [crabcakes97/GhostLock-Nevada](https://github.com/crabcakes97/GhostLock-Nevada) | CVE-2026-43499 kernel exploit port for Nevada (XT2615-1); 90% complete; CFI bypass unsolved | 5 |
+| [derpasticous/vegas26-gsi](https://github.com/derpasticous/vegas26-gsi) | 536-line complete guide: unlock→LOS23.2 microG→modem unlock→VoLTE confirmed on AT&T | — |
+| [jesussaves-dev/moto-g-power-2026-root](https://github.com/jesussaves-dev/moto-g-power-2026-root) | Custom AVB key technique: install own key post-unlock so any self-signed image boots | 3 |
 | [crabcakes97/val-protocol](https://github.com/crabcakes97/val-protocol) | Val Protocol fork (broader device list) | — |
 | [bderkhan/moto-g-play-2026-root-ota](https://github.com/bderkhan/moto-g-play-2026-root-ota) | OTA survival + wireless debug on Nevada sibling | 0 |
 | [TheRealMatthew4/mt6835-mainline](https://github.com/TheRealMatthew4/mt6835-mainline) | Linux 6.19 mainline bring-up for MT6835 | 0 |
