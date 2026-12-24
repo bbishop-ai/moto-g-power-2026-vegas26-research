@@ -23,7 +23,7 @@
 | Slots | Virtual A/B, GKI `init_boot` 8 MiB, dynamic partitions |
 | Preloader | UFS boot LUNs `sda` and `sdb`, 4 MiB each — NOT a standard `sdc` partition |
 | Storage | 128 GB UFS |
-| RAM | 4 GB |
+| RAM | 8 GB |
 | Display | 6.8" IPS LCD, 1080×2388, 387 ppi, 120/90/60/30 Hz, punch-hole top-center, SDR (497 nits max manual / 940 nits auto) |
 | Battery | 5,200 mAh design capacity (fuel gauge: 5,130 mAh measured), 30W wired / 15W wireless |
 | NFC | Yes (vendor HAL requires init script fix — see §8) |
